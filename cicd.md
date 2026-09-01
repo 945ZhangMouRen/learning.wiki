@@ -11,6 +11,60 @@ useradd git
 passwd git
 mkdir /git-zhang/
 cd /git-zhang/
+git init --bare shell.git       ##写--bare就是一个裸库，不易引发冲突
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
