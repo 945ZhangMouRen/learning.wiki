@@ -33,9 +33,11 @@ git commit -m "just to describe sth"                      ##由暂存区域，�
 git push origin master                                    ##推送到仓库，origin为主git地址，master为主分支  
 
 ### 1.1.4、工作流程
-首先所有的设备，都得先安装了git
-
-
+首先所有的设备，都得先安装了git    <br>
+然后，先在一台主设备，初始化一个 bare裸库   <br>
+接着，任意一个工作区（不能是bare裸库），都需要先clone一份裸库，然后在克隆的这个库里工作   <br>
+最后，在工作区，写完之后，提交再推送至裸库  <br>
+于是，任意的其他工作区，均可以通过clone，来获取你推送的内容了   <br>
 
 
 
