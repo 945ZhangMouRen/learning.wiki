@@ -33,7 +33,7 @@ git commit -m "just to describe sth"                      ##由暂存区域，�
 git push origin master                                    ##推送到仓库，origin为主git地址，master为主分支  
 
 ### 1.1.4、工作流程
-
+首先所有的设备，都得先安装了git
 
 
 
