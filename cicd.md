@@ -3,24 +3,36 @@ git+jenkins+docker+k8s
 
 ## 1.1、git
 ### 1.1.1、准备包
-git-core、git、git-web等包
-git --version、rpm -qa | grep git    #查询是否存在包
+git-core、git、git-web等包  
+git --version、rpm -qa | grep git    #查询是否存在包  
 
 ### 1.1.2、使用
-useradd git
-passwd git
-mkdir /git-zhang/
-cd /git-zhang/
-git init --bare shell.git       ##写--bare就是一个裸库，不易引发冲突
+useradd git  
+passwd git  
+mkdir /git-zhang/  
+cd /git-zhang/  
+git init --bare shell.git       ##写--bare就是一个裸库，不易引发冲突  
+chown -R git:git shell.git/  
+su -git  
+ssh-keygen -t  
+cd .ssh/  
+cp id_rsa.pub authorized_keys         ##免密码登录  
+vim authorized_keys  
+logout  
 
+### 1.1.3、测试
+从另一台服务器上，看能不能把git服务器上的库克隆下来（两台都得有git）
+ssh-keygen                        ##其他服务器生成自己的ssh密钥  
+ssh-copy-id git@xx.xx.xx.xx       ##然后发送给主机的git用户（就是git主库）
+git clone git@xx.xx.xx.xx:/git-zhang/shell.git       ##其他服务器，需要先把git主库初始化的裸库克隆过来之后，再开始写东西  
+vim test.sh  
+git add test.sh           ##放入暂存区域  
+git config --global user.email "you@example.com"          ##邮箱随便写也无所谓，只是一个提交信息登记罢了  
+git config --global user.name "your name"  
+git commit -m "just to describe sth"                      ##由暂存区域，提交到待推送如仓库区域  
+git push origin master                                    ##推送到仓库，origin为主git地址，master为主分支  
 
-
-
-
-
-
-
-
+### 1.1.4、工作流程
 
 
 
