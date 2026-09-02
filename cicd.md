@@ -46,7 +46,9 @@ git push origin master                                    ##推送到仓库，or
 版本库：`/bare裸库/.git/`，从bare裸库克隆过来的<br>
 
 **git配置**<br>
-会在你的`.git/config`下<br>
+一般会在你的`.git/config`下<br>
+自行查找资料即可<br>
+
 
 
 
