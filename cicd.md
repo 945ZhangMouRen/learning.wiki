@@ -40,13 +40,13 @@ git push origin master                                    ##推送到仓库，or
 最后，在工作区，写完之后，提交再推送至裸库  <br>
 于是，任意的其他工作区，均可以通过clone，来获取你推送的内容了   <br>
 
-**基本概念**
+**基本概念**<br>
 工作区：就是正常目录<br>
 暂存区：即为 `/bare裸库/.git/index` ，add添加的就是暂存区域<br>
 版本库：`/bare裸库/.git/`，从bare裸库克隆过来的<br>
 
-
-
+**git配置**<br>
+会在你的`.git/config`下<br>
 
 
 
