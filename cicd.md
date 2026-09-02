@@ -56,7 +56,8 @@ git push origin master                                    ##推送到仓库，or
 依旧关闭selinux  
 systemctl status selinux  
 getenforce                        ##都需要disable  
-
+yum install -y curl openssh-server openssh-clients postfix cronie python3-policycoreutils  
+curl https://packages.gitlab.com/install/repositories/gitlab/gitlab-ce/script.rpm.sh | sudo bash           ##添加gitlab镜像源  
 
 
 
