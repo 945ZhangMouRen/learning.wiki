@@ -109,3 +109,85 @@ ansible my-host-2 -m cron -a 'name="test corn1" job="ntpdate time1.aliyun.com" m
 #### 2.2.4.3、copy模块
 
 ansible my-host-2 -m copy -a "src=/etc/hosts dest-/etc/hosts"
+
+###  
+
+### 2.2.5、playbook
+
+#### 2.2.5.1、概念
+
+把一连串复杂的、有先后顺序的任务写进一个 **YAML 格式** 的文件（剧本）里，让 Ansible 像导演一样按步骤自动执行。适合用于复杂的系统部署和日常维护。
+
+严格遵循yaml格式：只能使用空格进行缩进；冒号后必须跟一个空格；短横线后必须跟一个空格。
+
+- ---  ：表示yaml文件的开始
+- -：表示一个Play的开始
+- hosts：表示分组，如2.2.3章节
+- become：是否需要提权为root
+- vars：宣告其子集下的各种变量，也可以说就是写个映射而已，例如：`port123：8080`
+- tasks：任务列表的宣告，就是说这个tasks里的步骤是怎么按步骤进行的
+- names：首先是tasks子集下的`name`为任务名称，随便写；模块子集下的`name`为弄块的参数
+- apt、service，等等：模块名称
+- status：present：确保安装，如果安装了就跳过
+
+#### 2.2.5.2、实例
+
+写好剧本后，在控制端使用 `ansible-playbook web.yml --check` 命令可以进行**语法检查和预运行（不真正修改服务器）**。
+
+实例一：
+
+```
+# 剧本示例：deploy.yml
+- hosts: webservers
+  become: yes              # 切换 root 权限
+  tasks:
+    - name: 1. 安装 Nginx   # 第一步
+      apt: name=nginx state=present
+    - name: 2. 启动服务     # 第二步
+      service: name=nginx state=started
+```
+
+实例二：
+
+```
+---
+- name: 批量创建用户剧本
+  hosts: all
+  become: yes
+
+  vars:                           # 新增“变量”字段
+    user_name: "ops_admin"        # 定义一个叫 user_name 的变量
+    secure_pass: "$6$rounds=..."  # 复杂的加密密码串
+
+  tasks:
+    - name: 创建运维用户
+      user:                       # 调用 user 用户管理模块
+        name: "{{ user_name }}"    # 引用上面定义的变量（注意：引用变量时外面要加双引号）
+        password: "{{ secure_pass }}"
+        shell: /bin/bash
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
